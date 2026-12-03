@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="查看同学们的海克斯大乱斗实力分与历史记录">
+  <title>海斗实力分 · 队员战绩</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="dashboard.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <span class="brand"><span class="brand-mark" aria-hidden="true"></span>队员战绩</span>
+      <span class="mode">海克斯大乱斗</span>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="heading">
+      <h1>海斗综合实力分</h1>
+      <p>好友分数排行与每日走势</p>
+    </div>
+    <nav class="data-sources" aria-labelledby="data-sources-title">
+      <span id="data-sources-title">数据来源</span>
+      <ul>
+        <li><a href="https://hex.hexsss.com/#/search">海克斯大乱斗战绩助手</a></li>
+        <li class="data-source-pending">
+          <a href="https://hexdata.com.cn/matchmaking-position" aria-describedby="hexdata-status">Hexdata 查分</a>
+          <span id="hexdata-status" class="data-source-status">等待后续完善</span>
+        </li>
+      </ul>
+    </nav>
+    <p id="status" class="panel empty" role="status">正在读取查分记录…</p>
+    <div id="dashboard" hidden>
+      <section class="panel section overview" aria-labelledby="overview-title">
+        <div class="section-heading">
+          <h2 id="overview-title">分数总览</h2>
+          <p id="coverage"></p>
+        </div>
+        <table class="ranking" aria-labelledby="overview-title">
+          <thead>
+            <tr><th scope="col">排名</th><th scope="col">玩家</th><th scope="col">最新分数</th><th scope="col">较上次</th></tr>
+          </thead>
+          <tbody id="ranking"></tbody>
+        </table>
+      </section>
+      <section class="profiles" aria-labelledby="profiles-title">
+        <div class="section-heading profiles-heading">
+          <h2 id="profiles-title">个人分数与走势</h2>
+          <p>查询时间均为北京时间</p>
+        </div>
+        <div id="profiles" class="profile-grid"></div>
+      </section>
+    </div>
+  </main>
+  <template id="profile-card">
+    <article class="panel section profile">
+      <header class="section-heading profile-heading">
+        <h3 class="player-name"></h3>
+        <p class="record-count"></p>
+      </header>
+      <div class="profile-metrics">
+        <div>
+          <p class="metric-label">最新实力分</p>
+          <p class="metric-value profile-score"></p>
+        </div>
+        <div>
+          <p class="metric-label">较上次查询</p>
+          <p class="metric-value profile-change"></p>
+        </div>
+      </div>
+      <p class="profile-note"></p>
+      <canvas aria-hidden="true"></canvas>
+      <details class="history">
+        <summary>查看历史记录</summary>
+        <table aria-label="历史查询记录">
+          <thead>
+            <tr><th scope="col">查询时间</th><th scope="col">实力分</th><th scope="col">较上次</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </details>
+    </article>
+  </template>
+</body>
+</html>
