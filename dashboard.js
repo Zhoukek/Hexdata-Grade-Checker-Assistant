@@ -186,8 +186,7 @@ function renderProfile({ player, target, records, latest, change }) {
 
   const canvas = field("canvas");
   const history = field(".history");
-  canvas.hidden = records.length < 2;
-  history.hidden = !latest;
+  canvas.hidden = history.hidden = !latest;
   if (!latest) return card;
 
   const rows = records.map((record, index) => {
@@ -201,7 +200,7 @@ function renderProfile({ player, target, records, latest, change }) {
     return row;
   });
   field("tbody").replaceChildren(...rows.reverse());
-  if (!canvas.hidden) charts.set(canvas, records);
+  charts.set(canvas, records);
   return card;
 }
 
