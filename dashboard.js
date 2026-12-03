@@ -15,15 +15,16 @@ const requestedSource = new URLSearchParams(window.location.search).get("source"
 const source = sources.find(({ id }) => id === requestedSource) ?? sources[0];
 const scoreFormat = new Intl.NumberFormat("zh-CN");
 const changeFormat = new Intl.NumberFormat("zh-CN", { signDisplay: "exceptZero" });
-const timeFormat = new Intl.DateTimeFormat("zh-CN", {
+const timeOptions = {
   timeZone: "Asia/Shanghai",
-  year: "numeric",
   month: "2-digit",
   day: "2-digit",
   hour: "2-digit",
   minute: "2-digit",
   hourCycle: "h23",
-});
+};
+const timeFormat = new Intl.DateTimeFormat("zh-CN", { ...timeOptions, year: "numeric" });
+const briefTimeFormat = new Intl.DateTimeFormat("zh-CN", timeOptions);
 const day = (date) => Date.parse(date) / 86400000;
 const charts = new Map();
 const resizeObserver = new ResizeObserver((entries) => {
@@ -150,9 +151,20 @@ function renderProfile({ player, target, records, latest, change }) {
   field(".record-count").textContent = `${records.length} 天记录`;
   field(".profile-score").textContent = latest ? scoreFormat.format(latest.score) : "—";
   showChange(field(".profile-change"), change);
-  field(".profile-note").textContent = latest
-    ? `最近查询 ${timeFormat.format(new Date(latest.checked_at))}`
-    : "暂无查分记录";
+  const detail = field(".profile-detail");
+  const note = field(".profile-note");
+  if (!latest) {
+    note.textContent = "暂无查分记录";
+  } else {
+    note.textContent = `查询时间 ${briefTimeFormat.format(new Date(latest.query_time ?? latest.checked_at))}`;
+    if (source.id === "hexdata" && latest.evidence_through) {
+      detail.textContent = `已计入对局截至 ${briefTimeFormat.format(new Date(latest.evidence_through))}`;
+      detail.hidden = false;
+    } else if (source.id === "hexsss" && Number.isInteger(latest.valid_games)) {
+      detail.textContent = `统计最近 ${latest.valid_games} 场有效对局`;
+      detail.hidden = false;
+    }
+  }
 
   const canvas = field("canvas");
   const history = field(".history");
@@ -163,8 +175,8 @@ function renderProfile({ player, target, records, latest, change }) {
   const rows = records.map((record, index) => {
     const row = document.createElement("tr");
     const time = document.createElement("time");
-    time.dateTime = record.checked_at;
-    time.textContent = timeFormat.format(new Date(record.checked_at));
+    time.dateTime = record.query_time ?? record.checked_at;
+    time.textContent = timeFormat.format(new Date(time.dateTime));
     row.insertCell().append(time);
     row.insertCell().textContent = scoreFormat.format(record.score);
     showChange(row.insertCell(), index ? record.score - records[index - 1].score : undefined);

@@ -78,7 +78,7 @@ h1 { font-size: clamp(2rem, 5vw, 3rem); letter-spacing: -.04em; line-height: 1.1
 .section, .empty { padding: 1.25rem; }
 .section-heading { display: flex; gap: .5rem 1rem; justify-content: space-between; align-items: baseline; flex-wrap: wrap; }
 .section-heading h2 { font-size: 1.225rem; }
-.section-heading p, .metric-label, .profile-note, time { color: var(--muted); font-size: .875rem; }
+.section-heading p, .metric-label, .profile-meta, time { color: var(--muted); font-size: .875rem; }
 .overview { min-width: 0; border-top: 2px solid var(--accent-bright); }
 .ranking :is(th, td):nth-child(2) { width: 100%; text-align: left; }
 .ranking :is(th, td):not(:nth-child(2)) { white-space: nowrap; }
@@ -95,7 +95,8 @@ h1 { font-size: clamp(2rem, 5vw, 3rem); letter-spacing: -.04em; line-height: 1.1
 .profile-metrics { display: grid; grid-template-columns: 1.1fr 1fr; gap: .5rem; margin-top: .85rem; }
 .metric-value { margin-top: .2rem; font: 650 clamp(1.6rem, 5vw, 2.35rem)/1.15 system-ui, sans-serif; letter-spacing: -.045em; font-variant-numeric: tabular-nums; }
 .profile-score { color: var(--accent); }
-.profile-note { margin-top: .6rem; }
+.profile-meta { display: grid; gap: .15rem; margin-top: .6rem; }
+.profile-detail { font-variant-numeric: tabular-nums; }
 canvas { display: block; width: 100%; height: 8.25rem; margin-top: .6rem; }
 .history { margin-top: .55rem; }
 .history summary { width: fit-content; color: var(--muted); font-size: .875rem; cursor: pointer; }

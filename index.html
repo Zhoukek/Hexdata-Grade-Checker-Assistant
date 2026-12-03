@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="查看同学们的海克斯大乱斗实力分与历史记录">
   <title>预估海斗分 · 队员战绩</title>
-  <link rel="stylesheet" href="styles.css?v=source-pages">
-  <script src="dashboard.js?v=source-pages" defer></script>
+  <link rel="stylesheet" href="styles.css?v=score-details">
+  <script src="dashboard.js?v=score-details" defer></script>
 </head>
 <body>
   <header class="topbar">
@@ -65,7 +65,10 @@
           <p class="metric-value profile-change"></p>
         </div>
       </div>
-      <p class="profile-note"></p>
+      <div class="profile-meta">
+        <p class="profile-detail" hidden></p>
+        <p class="profile-note"></p>
+      </div>
       <canvas aria-hidden="true"></canvas>
       <details class="history">
         <summary>查看历史记录</summary>
