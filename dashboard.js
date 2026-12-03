@@ -5,10 +5,12 @@ const sources = [
   {
     id: "hexdata", key: "hexdata.com.cn", title: "预估海斗分",
     label: "Hexdata 海斗查分", url: "https://hexdata.com.cn/matchmaking-position",
+    superCup: 2500, largeCup: 2000,
   },
   {
     id: "hexsss", key: "hex.hexsss.com", title: "海斗综合实力分",
     label: "海克斯大乱斗战绩助手", url: "https://hex.hexsss.com/#/search",
+    superCup: 2800, largeCup: 2500,
   },
 ];
 const requestedSource = new URLSearchParams(window.location.search).get("source");
@@ -49,6 +51,12 @@ function showChange(element, change) {
   element.textContent = change === undefined ? "—" : changeFormat.format(change);
   element.classList.toggle("gain", change > 0);
   element.classList.toggle("loss", change < 0);
+}
+
+function cupTier(score) {
+  if (score >= source.superCup) return ["超大杯", "cup-super"];
+  if (score >= source.largeCup) return ["大杯", "cup-large"];
+  return ["中杯", "cup-medium"];
 }
 
 function drawTrend(canvas, records) {
@@ -134,6 +142,16 @@ function renderRanking(entries) {
     name.textContent = player;
     row.insertCell().append(name);
     row.insertCell().textContent = latest ? scoreFormat.format(latest.score) : "—";
+    const cupCell = row.insertCell();
+    if (latest) {
+      const [label, style] = cupTier(latest.score);
+      const badge = document.createElement("span");
+      badge.className = `cup-tier ${style}`;
+      badge.textContent = label;
+      cupCell.append(badge);
+    } else {
+      cupCell.textContent = "—";
+    }
     showChange(row.insertCell(), change);
     return row;
   });

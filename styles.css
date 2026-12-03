@@ -83,6 +83,18 @@ h1 { font-size: clamp(2rem, 5vw, 3rem); letter-spacing: -.04em; line-height: 1.1
 .ranking :is(th, td):nth-child(2) { width: 100%; text-align: left; }
 .ranking :is(th, td):not(:nth-child(2)) { white-space: nowrap; }
 .ranking td:nth-child(3) { font-weight: 700; color: var(--accent); }
+.cup-tier {
+  display: inline-block;
+  min-width: 3.8em;
+  padding: .12rem .35rem;
+  border-radius: .35rem;
+  font-size: .875rem;
+  font-weight: 650;
+  text-align: center;
+}
+.cup-super { color: #714a15; background: #fff1d5; }
+.cup-large { color: #07695d; background: #e7f6ef; }
+.cup-medium { color: #475d78; background: #eef2f7; }
 .ranking tbody tr:hover, .ranking tbody tr:focus-within { background: var(--accent-wash); }
 .ranking a { color: var(--text); text-decoration: none; overflow-wrap: anywhere; }
 .ranking a:hover, .ranking a:focus-visible { text-decoration: underline; text-underline-offset: .2em; }

@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="查看同学们的海克斯大乱斗实力分与历史记录">
   <title>预估海斗分 · 队员战绩</title>
-  <link rel="stylesheet" href="styles.css?v=score-details">
-  <script src="dashboard.js?v=score-details" defer></script>
+  <link rel="stylesheet" href="styles.css?v=cup-tiers">
+  <script src="dashboard.js?v=cup-tiers" defer></script>
 </head>
 <body>
   <header class="topbar">
@@ -35,7 +35,13 @@
         </div>
         <table class="ranking" aria-labelledby="ranking-title">
           <thead>
-            <tr><th scope="col">排名</th><th scope="col">玩家</th><th scope="col">最新分数</th><th scope="col">较上次</th></tr>
+            <tr>
+              <th scope="col">排名</th>
+              <th scope="col">玩家</th>
+              <th scope="col">最新分数</th>
+              <th scope="col">杯级</th>
+              <th scope="col">较上次</th>
+            </tr>
           </thead>
           <tbody id="ranking"></tbody>
         </table>
