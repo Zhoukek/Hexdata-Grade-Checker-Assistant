@@ -122,11 +122,8 @@ function drawTrend(canvas, records) {
 }
 
 function renderRanking(entries) {
-  const ranked = [...entries].sort(
-    (left, right) => (right.latest?.score ?? -Infinity) - (left.latest?.score ?? -Infinity),
-  );
   let rank, lastScore;
-  const rows = ranked.map((entry, index) => {
+  const rows = entries.map((entry, index) => {
     const { player, target, latest, change } = entry;
     const row = document.createElement("tr");
     const rankCell = row.insertCell();
@@ -231,6 +228,9 @@ async function load() {
     target: `player-${index + 1}`,
     ...playerHistory(scores, player),
   }));
+  players.sort(
+    (left, right) => (right.latest?.score ?? -Infinity) - (left.latest?.score ?? -Infinity),
+  );
   renderRanking(players);
   byId("profiles").replaceChildren(...players.map(renderProfile));
   byId("status").hidden = true;
