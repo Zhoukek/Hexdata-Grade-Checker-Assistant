@@ -2,9 +2,17 @@
 
 const byId = (id) => document.getElementById(id);
 const sources = [
-  { id: "hexdata", key: "hexdata.com.cn", title: "预估海斗分", label: "Hexdata" },
-  { id: "hexsss", key: "hex.hexsss.com", title: "海斗综合实力分", label: "海克斯大乱斗战绩助手" },
+  {
+    id: "hexdata", key: "hexdata.com.cn", title: "预估海斗分",
+    label: "Hexdata 海斗查分", url: "https://hexdata.com.cn/matchmaking-position",
+  },
+  {
+    id: "hexsss", key: "hex.hexsss.com", title: "海斗综合实力分",
+    label: "海克斯大乱斗战绩助手", url: "https://hex.hexsss.com/#/search",
+  },
 ];
+const requestedSource = new URLSearchParams(window.location.search).get("source");
+const source = sources.find(({ id }) => id === requestedSource) ?? sources[0];
 const scoreFormat = new Intl.NumberFormat("zh-CN");
 const changeFormat = new Intl.NumberFormat("zh-CN", { signDisplay: "exceptZero" });
 const timeFormat = new Intl.DateTimeFormat("zh-CN", {
@@ -18,10 +26,23 @@ const timeFormat = new Intl.DateTimeFormat("zh-CN", {
 });
 const day = (date) => Date.parse(date) / 86400000;
 const charts = new Map();
-const fromTemplate = (id) => byId(id).content.firstElementChild.cloneNode(true);
 const resizeObserver = new ResizeObserver((entries) => {
   for (const { target } of entries) drawTrend(target, charts.get(target));
 });
+
+function renderSource() {
+  document.documentElement.dataset.source = source.id;
+  document.title = `${source.title} · 队员战绩`;
+  byId("page-title").textContent = source.title;
+  const sourceLink = byId("source-link");
+  sourceLink.textContent = source.label;
+  sourceLink.href = source.url;
+  for (const { id } of sources) {
+    const tab = byId(`page-${id}`);
+    if (id === source.id) tab.setAttribute("aria-current", "page");
+    else tab.removeAttribute("aria-current");
+  }
+}
 
 function showChange(element, change) {
   element.textContent = change === undefined ? "—" : changeFormat.format(change);
@@ -75,10 +96,10 @@ function drawTrend(canvas, records) {
     if (index === 0) context.moveTo(x(record.date), y(record.score));
     else context.lineTo(x(record.date), y(record.score));
   });
-  context.strokeStyle = color("--source-ink");
+  context.strokeStyle = color("--accent");
   context.lineWidth = 2;
   context.stroke();
-  context.fillStyle = color("--source-ink");
+  context.fillStyle = color("--accent");
   for (const record of records) {
     context.beginPath();
     context.arc(x(record.date), y(record.score), 4, 0, 2 * Math.PI);
@@ -91,14 +112,7 @@ function drawTrend(canvas, records) {
   for (const record of labels) context.fillText(record.date.slice(5), x(record.date), bottom + 17);
 }
 
-function renderRanking(source, entries) {
-  const panel = fromTemplate("ranking-card");
-  const title = panel.querySelector("h2");
-  title.id = `ranking-${source.id}`;
-  title.textContent = source.title;
-  panel.setAttribute("aria-labelledby", title.id);
-  panel.querySelector("table").setAttribute("aria-labelledby", title.id);
-  panel.querySelector(".ranking-source").textContent = source.label;
+function renderRanking(entries) {
   const ranked = [...entries].sort(
     (left, right) => (right.latest?.score ?? -Infinity) - (left.latest?.score ?? -Infinity),
   );
@@ -122,16 +136,16 @@ function renderRanking(source, entries) {
     showChange(row.insertCell(), change);
     return row;
   });
-  panel.querySelector("tbody").replaceChildren(...rows);
+  byId("ranking").replaceChildren(...rows);
   const available = entries.filter((entry) => entry.latest).length;
-  panel.querySelector(".coverage").textContent = `${available} / ${entries.length} 位已有分数`;
-  return panel;
+  byId("coverage").textContent = `${available} / ${entries.length} 位已有分数`;
 }
 
-function renderMetric(source, { records, latest, change }) {
-  const metric = fromTemplate("profile-metric");
-  const field = (selector) => metric.querySelector(selector);
-  field(".metric-title").textContent = source.title;
+function renderProfile({ player, target, records, latest, change }) {
+  const card = byId("profile-card").content.firstElementChild.cloneNode(true);
+  const field = (selector) => card.querySelector(selector);
+  card.id = target;
+  field(".player-name").textContent = player;
   field("table").setAttribute("aria-label", `${source.title}历史查询记录`);
   field(".record-count").textContent = `${records.length} 天记录`;
   field(".profile-score").textContent = latest ? scoreFormat.format(latest.score) : "—";
@@ -144,7 +158,7 @@ function renderMetric(source, { records, latest, change }) {
   const history = field(".history");
   canvas.hidden = records.length < 2;
   history.hidden = !latest;
-  if (!latest) return metric;
+  if (!latest) return card;
 
   const rows = records.map((record, index) => {
     const row = document.createElement("tr");
@@ -158,22 +172,12 @@ function renderMetric(source, { records, latest, change }) {
   });
   field("tbody").replaceChildren(...rows.reverse());
   if (!canvas.hidden) charts.set(canvas, records);
-  return metric;
-}
-
-function renderProfile({ player, target, histories }) {
-  const card = fromTemplate("profile-card");
-  card.id = target;
-  card.querySelector(".player-name").textContent = player;
-  card.querySelector(".profile-sources").replaceChildren(
-    ...sources.map((source) => renderMetric(source, histories.get(source.key))),
-  );
   return card;
 }
 
-function playerHistory(scores, source, player) {
+function playerHistory(scores, player) {
   const matching = scores
-    .filter((record) => record.source === source && record.player.toLowerCase() === player.toLowerCase())
+    .filter((record) => record.player.toLowerCase() === player.toLowerCase())
     .sort((left, right) => left.checked_at.localeCompare(right.checked_at));
   const latest = matching[matching.length - 1];
   const records = matching.filter((record) => record.server === latest?.server);
@@ -190,15 +194,15 @@ async function load() {
     throw new Error("Unable to read dashboard data");
   }
   const roster = await rosterResponse.json();
-  const scores = scoresResponse.ok ? await scoresResponse.json() : [];
+  const scores = scoresResponse.ok
+    ? (await scoresResponse.json()).filter((record) => record.source === source.key)
+    : [];
   const players = roster.map((player, index) => ({
     player,
     target: `player-${index + 1}`,
-    histories: new Map(sources.map(({ key }) => [key, playerHistory(scores, key, player)])),
+    ...playerHistory(scores, player),
   }));
-  byId("rankings").replaceChildren(...sources.map((source) => renderRanking(source,
-    players.map(({ player, target, histories }) => ({ player, target, ...histories.get(source.key) })),
-  )));
+  renderRanking(players);
   byId("profiles").replaceChildren(...players.map(renderProfile));
   byId("status").hidden = true;
   byId("dashboard").hidden = false;
@@ -208,6 +212,7 @@ async function load() {
   }
 }
 
+renderSource();
 load().catch(() => {
   byId("dashboard").hidden = true;
   byId("status").hidden = false;

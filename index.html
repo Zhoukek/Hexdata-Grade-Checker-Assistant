@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="查看同学们的海克斯大乱斗实力分与历史记录">
-  <title>海斗实力分 · 队员战绩</title>
-  <link rel="stylesheet" href="styles.css">
-  <script src="dashboard.js" defer></script>
+  <title>预估海斗分 · 队员战绩</title>
+  <link rel="stylesheet" href="styles.css?v=source-pages">
+  <script src="dashboard.js?v=source-pages" defer></script>
 </head>
 <body>
   <header class="topbar">
@@ -16,20 +16,30 @@
     </div>
   </header>
   <main class="wrap">
-    <div class="heading">
-      <h1>海斗分数看板</h1>
-      <p>好友分数排行与每日走势</p>
-    </div>
-    <nav class="data-sources" aria-labelledby="data-sources-title">
-      <span id="data-sources-title">数据来源</span>
-      <ul>
-        <li><a href="https://hexdata.com.cn/matchmaking-position">Hexdata 查分</a></li>
-        <li><a href="https://hex.hexsss.com/#/search">海克斯大乱斗战绩助手</a></li>
-      </ul>
+    <nav class="source-nav" aria-label="切换查分看板">
+      <a id="page-hexdata" href="./" aria-current="page">Hexdata</a>
+      <a id="page-hexsss" href="?source=hexsss">战绩助手</a>
     </nav>
+    <div class="heading">
+      <h1 id="page-title">预估海斗分</h1>
+      <p class="source-attribution">
+        数据来源 <a id="source-link" href="https://hexdata.com.cn/matchmaking-position">Hexdata 海斗查分</a>
+      </p>
+    </div>
     <p id="status" class="panel empty" role="status">正在读取查分记录…</p>
     <div id="dashboard" hidden>
-      <div id="rankings" class="ranking-grid"></div>
+      <section class="panel section overview" aria-labelledby="ranking-title">
+        <div class="section-heading">
+          <h2 id="ranking-title">分数总览</h2>
+          <p id="coverage"></p>
+        </div>
+        <table class="ranking" aria-labelledby="ranking-title">
+          <thead>
+            <tr><th scope="col">排名</th><th scope="col">玩家</th><th scope="col">最新分数</th><th scope="col">较上次</th></tr>
+          </thead>
+          <tbody id="ranking"></tbody>
+        </table>
+      </section>
       <section class="profiles" aria-labelledby="profiles-title">
         <div class="section-heading profiles-heading">
           <h2 id="profiles-title">个人分数与走势</h2>
@@ -39,31 +49,10 @@
       </section>
     </div>
   </main>
-  <template id="ranking-card">
-    <section class="panel section overview">
-      <div class="section-heading">
-        <h2></h2>
-        <p class="coverage"></p>
-      </div>
-      <p class="ranking-source"></p>
-      <table class="ranking">
-        <thead>
-          <tr><th scope="col">排名</th><th scope="col">玩家</th><th scope="col">最新分数</th><th scope="col">较上次</th></tr>
-        </thead>
-        <tbody></tbody>
-      </table>
-    </section>
-  </template>
   <template id="profile-card">
     <article class="panel section profile">
-      <h3 class="player-name"></h3>
-      <div class="profile-sources"></div>
-    </article>
-  </template>
-  <template id="profile-metric">
-    <section class="profile-source">
       <header class="section-heading">
-        <h4 class="metric-title"></h4>
+        <h3 class="player-name"></h3>
         <p class="record-count"></p>
       </header>
       <div class="profile-metrics">
@@ -87,7 +76,7 @@
           <tbody></tbody>
         </table>
       </details>
-    </section>
+    </article>
   </template>
 </body>
 </html>
