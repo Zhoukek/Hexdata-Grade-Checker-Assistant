@@ -53,6 +53,11 @@ function showChange(element, change) {
   element.classList.toggle("loss", change < 0);
 }
 
+function dailyChange(record, previous) {
+  if (!record || !previous || day(record.date) - day(previous.date) !== 1) return undefined;
+  return record.score - previous.score;
+}
+
 function cupTier(score) {
   if (score >= source.superCup) return ["超大杯", "cup-super"];
   if (score >= source.largeCup) return ["大杯", "cup-large"];
@@ -193,7 +198,7 @@ function renderProfile({ player, target, records, latest, change }) {
     time.textContent = timeFormat.format(new Date(time.dateTime));
     row.insertCell().append(time);
     row.insertCell().textContent = scoreFormat.format(record.score);
-    showChange(row.insertCell(), index ? record.score - records[index - 1].score : undefined);
+    showChange(row.insertCell(), dailyChange(record, records[index - 1]));
     return row;
   });
   field("tbody").replaceChildren(...rows.reverse());
@@ -208,7 +213,7 @@ function playerHistory(scores, player) {
   const latest = matching[matching.length - 1];
   const records = matching.filter((record) => record.server === latest?.server);
   const previous = records[records.length - 2];
-  return { records, latest, change: previous ? latest.score - previous.score : undefined };
+  return { records, latest, change: dailyChange(latest, previous) };
 }
 
 async function load() {

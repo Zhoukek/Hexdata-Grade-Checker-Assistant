@@ -6,7 +6,7 @@
   <meta name="description" content="查看同学们的海克斯大乱斗实力分与历史记录">
   <title>预估海斗分 · 队员战绩</title>
   <link rel="stylesheet" href="styles.css?v=cup-tiers">
-  <script src="dashboard.js?v=profile-order" defer></script>
+  <script src="dashboard.js?v=daily-change" defer></script>
 </head>
 <body>
   <header class="topbar">
@@ -40,7 +40,7 @@
               <th scope="col">玩家</th>
               <th scope="col">最新分数</th>
               <th scope="col">杯级</th>
-              <th scope="col">较上次</th>
+              <th scope="col">较前一天</th>
             </tr>
           </thead>
           <tbody id="ranking"></tbody>
@@ -67,7 +67,7 @@
           <p class="metric-value profile-score"></p>
         </div>
         <div>
-          <p class="metric-label">较上次查询</p>
+          <p class="metric-label">较前一天</p>
           <p class="metric-value profile-change"></p>
         </div>
       </div>
@@ -80,7 +80,7 @@
         <summary>查看历史记录</summary>
         <table>
           <thead>
-            <tr><th scope="col">查询时间</th><th scope="col">分数</th><th scope="col">较上次</th></tr>
+            <tr><th scope="col">查询时间</th><th scope="col">分数</th><th scope="col">较前一天</th></tr>
           </thead>
           <tbody></tbody>
         </table>
