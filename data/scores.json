@@ -54,6 +54,15 @@
     "valid_games": 120
   },
   {
+    "player": "SCN联合主编#66950",
+    "server": "TENCENT_HN1",
+    "source": "hex.hexsss.com",
+    "date": "2026-12-09",
+    "checked_at": "2026-12-09T07:01:40+08:00",
+    "score": 2624,
+    "valid_games": 100
+  },
+  {
     "player": "zhou王可#82091",
     "server": "TENCENT_HN1",
     "source": "hex.hexsss.com",
@@ -106,6 +115,15 @@
     "checked_at": "2026-12-08T07:02:33+08:00",
     "score": 2606,
     "valid_games": 120
+  },
+  {
+    "player": "zhou王可#82091",
+    "server": "TENCENT_HN1",
+    "source": "hex.hexsss.com",
+    "date": "2026-12-09",
+    "checked_at": "2026-12-09T07:01:44+08:00",
+    "score": 2618,
+    "valid_games": 100
   },
   {
     "player": "不是这个洞啦笨蛋#90283",
@@ -162,6 +180,15 @@
     "valid_games": 120
   },
   {
+    "player": "不是这个洞啦笨蛋#90283",
+    "server": "TENCENT_HN1",
+    "source": "hex.hexsss.com",
+    "date": "2026-12-09",
+    "checked_at": "2026-12-09T07:01:43+08:00",
+    "score": 2816,
+    "valid_games": 100
+  },
+  {
     "player": "他队友不怕我的吗#23566",
     "server": "TENCENT_HN1",
     "source": "hex.hexsss.com",
@@ -214,6 +241,15 @@
     "checked_at": "2026-12-08T07:02:31+08:00",
     "score": 2532,
     "valid_games": 120
+  },
+  {
+    "player": "他队友不怕我的吗#23566",
+    "server": "TENCENT_HN1",
+    "source": "hex.hexsss.com",
+    "date": "2026-12-09",
+    "checked_at": "2026-12-09T07:01:41+08:00",
+    "score": 2595,
+    "valid_games": 100
   },
   {
     "player": "我是BigBang哥#56276",
@@ -270,6 +306,15 @@
     "valid_games": 120
   },
   {
+    "player": "我是BigBang哥#56276",
+    "server": "TENCENT_HN1",
+    "source": "hex.hexsss.com",
+    "date": "2026-12-09",
+    "checked_at": "2026-12-09T07:01:42+08:00",
+    "score": 2724,
+    "valid_games": 100
+  },
+  {
     "player": "江南13哥#20196",
     "server": "TENCENT_HN1",
     "source": "hex.hexsss.com",
@@ -322,6 +367,15 @@
     "checked_at": "2026-12-08T07:02:33+08:00",
     "score": 3049,
     "valid_games": 120
+  },
+  {
+    "player": "江南13哥#20196",
+    "server": "TENCENT_HN1",
+    "source": "hex.hexsss.com",
+    "date": "2026-12-09",
+    "checked_at": "2026-12-09T07:01:43+08:00",
+    "score": 3367,
+    "valid_games": 100
   },
   {
     "player": "爱里不能嘴硬#22463",
@@ -378,6 +432,15 @@
     "valid_games": 120
   },
   {
+    "player": "爱里不能嘴硬#22463",
+    "server": "TENCENT_HN1",
+    "source": "hex.hexsss.com",
+    "date": "2026-12-09",
+    "checked_at": "2026-12-09T07:01:41+08:00",
+    "score": 2170,
+    "valid_games": 100
+  },
+  {
     "player": "神坑丶晚秋#17916",
     "server": "TENCENT_HN1",
     "source": "hex.hexsss.com",
@@ -430,6 +493,15 @@
     "checked_at": "2026-12-08T07:02:25+08:00",
     "score": 2223,
     "valid_games": 120
+  },
+  {
+    "player": "神坑丶晚秋#17916",
+    "server": "TENCENT_HN1",
+    "source": "hex.hexsss.com",
+    "date": "2026-12-09",
+    "checked_at": "2026-12-09T07:01:39+08:00",
+    "score": 2194,
+    "valid_games": 100
   },
   {
     "player": "SCN联合主编#66950",
@@ -492,6 +564,16 @@
     "query_time": "2026-12-08T07:02:35+08:00"
   },
   {
+    "player": "SCN联合主编#66950",
+    "server": "HN1",
+    "source": "hexdata.com.cn",
+    "date": "2026-12-09",
+    "checked_at": "2026-12-09T07:01:45+08:00",
+    "score": 1597,
+    "evidence_through": "2026-12-07T22:56:17+08:00",
+    "query_time": "2026-12-09T07:01:45+08:00"
+  },
+  {
     "player": "zhou王可#82091",
     "server": "HN1",
     "source": "hexdata.com.cn",
@@ -550,6 +632,16 @@
     "score": 2345,
     "evidence_through": "2026-12-05T23:02:31+08:00",
     "query_time": "2026-12-08T07:02:36+08:00"
+  },
+  {
+    "player": "zhou王可#82091",
+    "server": "HN1",
+    "source": "hexdata.com.cn",
+    "date": "2026-12-09",
+    "checked_at": "2026-12-09T07:01:46+08:00",
+    "score": 2331,
+    "evidence_through": "2026-12-08T21:22:49+08:00",
+    "query_time": "2026-12-09T07:01:46+08:00"
   },
   {
     "player": "不是这个洞啦笨蛋#90283",
@@ -612,6 +704,16 @@
     "query_time": "2026-12-08T07:02:35+08:00"
   },
   {
+    "player": "不是这个洞啦笨蛋#90283",
+    "server": "HN1",
+    "source": "hexdata.com.cn",
+    "date": "2026-12-09",
+    "checked_at": "2026-12-09T07:01:46+08:00",
+    "score": 2462,
+    "evidence_through": "2026-12-08T21:22:49+08:00",
+    "query_time": "2026-12-09T07:01:46+08:00"
+  },
+  {
     "player": "他队友不怕我的吗#23566",
     "server": "HN1",
     "source": "hexdata.com.cn",
@@ -672,6 +774,16 @@
     "query_time": "2026-12-08T07:02:35+08:00"
   },
   {
+    "player": "他队友不怕我的吗#23566",
+    "server": "HN1",
+    "source": "hexdata.com.cn",
+    "date": "2026-12-09",
+    "checked_at": "2026-12-09T07:01:45+08:00",
+    "score": 2116,
+    "evidence_through": "2026-12-07T23:12:04+08:00",
+    "query_time": "2026-12-09T07:01:45+08:00"
+  },
+  {
     "player": "我是BigBang哥#56276",
     "server": "HN1",
     "source": "hexdata.com.cn",
@@ -729,6 +841,16 @@
     "score": 1981,
     "evidence_through": "2026-12-05T23:02:31+08:00",
     "query_time": "2026-12-08T07:02:35+08:00"
+  },
+  {
+    "player": "我是BigBang哥#56276",
+    "server": "HN1",
+    "source": "hexdata.com.cn",
+    "date": "2026-12-09",
+    "checked_at": "2026-12-09T07:01:46+08:00",
+    "score": 1977,
+    "evidence_through": "2026-12-05T23:02:31+08:00",
+    "query_time": "2026-12-09T07:01:45+08:00"
   },
   {
     "player": "江南13哥#20196",
@@ -791,6 +913,16 @@
     "query_time": "2026-12-08T07:02:35+08:00"
   },
   {
+    "player": "江南13哥#20196",
+    "server": "HN1",
+    "source": "hexdata.com.cn",
+    "date": "2026-12-09",
+    "checked_at": "2026-12-09T07:01:46+08:00",
+    "score": 3137,
+    "evidence_through": "2026-12-08T21:22:49+08:00",
+    "query_time": "2026-12-09T07:01:46+08:00"
+  },
+  {
     "player": "爱里不能嘴硬#22463",
     "server": "HN1",
     "source": "hexdata.com.cn",
@@ -851,6 +983,16 @@
     "query_time": "2026-12-08T07:02:35+08:00"
   },
   {
+    "player": "爱里不能嘴硬#22463",
+    "server": "HN1",
+    "source": "hexdata.com.cn",
+    "date": "2026-12-09",
+    "checked_at": "2026-12-09T07:01:45+08:00",
+    "score": 1296,
+    "evidence_through": "2026-12-08T21:22:49+08:00",
+    "query_time": "2026-12-09T07:01:45+08:00"
+  },
+  {
     "player": "神坑丶晚秋#17916",
     "server": "HN1",
     "source": "hexdata.com.cn",
@@ -909,5 +1051,15 @@
     "score": 665,
     "evidence_through": "2026-12-06T22:53:30+08:00",
     "query_time": "2026-12-08T07:02:34+08:00"
+  },
+  {
+    "player": "神坑丶晚秋#17916",
+    "server": "HN1",
+    "source": "hexdata.com.cn",
+    "date": "2026-12-09",
+    "checked_at": "2026-12-09T07:01:45+08:00",
+    "score": 661,
+    "evidence_through": "2026-12-08T21:22:49+08:00",
+    "query_time": "2026-12-09T07:01:45+08:00"
   }
 ]
